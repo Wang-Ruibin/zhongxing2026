@@ -1,0 +1,37 @@
+{
+  "global_config": {
+    "simulation_time_us": 5000000,
+    "default_link_bandwidth_gbps": 10,
+    "default_link_latency_us": 5,
+    "default_host_buffer_size_bytes": 1048576,
+    "default_switch_buffer_size_bytes": 1048576
+  },
+  "nodes": [
+    { "id": 0, "type": "host" },
+    { "id": 1, "type": "host" },
+    { "id": 2, "type": "host" },
+    { "id": 3, "type": "host" },
+    { "id": 4, "type": "host" },
+    { "id": 5, "type": "host" },
+    { "id": 6, "type": "host" },
+    { "id": 7, "type": "host" },
+    { "id": 8, "type": "switch" },
+    { "id": 9, "type": "switch" },
+    { "id": 10, "type": "switch" },
+    { "id": 11, "type": "switch" }
+  ],
+  "links": [
+    { "id": 0, "src": 0, "dst": 8, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 1, "src": 1, "dst": 8, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 2, "src": 2, "dst": 8, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 3, "src": 3, "dst": 8, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 4, "src": 4, "dst": 9, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 5, "src": 5, "dst": 9, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 6, "src": 6, "dst": 9, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 7, "src": 7, "dst": 9, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 8, "src": 8, "dst": 10, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 9, "src": 8, "dst": 11, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 10, "src": 9, "dst": 10, "bandwidth_gbps": 8, "latency_us": 6 },
+    { "id": 11, "src": 9, "dst": 11, "bandwidth_gbps": 10, "latency_us": 4 }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "global_config": {
+    "simulation_time_us": 5000000,
+    "default_link_bandwidth_gbps": 10,
+    "default_link_latency_us": 5,
+    "default_host_buffer_size_bytes": 1048576,
+    "default_switch_buffer_size_bytes": 1048576
+  },
+  "nodes": [
+    // Hosts H0-H15
+    { "id": 0,  "type": "host" },
+    { "id": 1,  "type": "host" },
+    { "id": 2,  "type": "host" },
+    { "id": 3,  "type": "host" },
+    { "id": 4,  "type": "host" },
+    { "id": 5,  "type": "host" },
+    { "id": 6,  "type": "host" },
+    { "id": 7,  "type": "host" },
+    { "id": 8,  "type": "host" },
+    { "id": 9,  "type": "host" },
+    { "id": 10, "type": "host" },
+    { "id": 11, "type": "host" },
+    { "id": 12, "type": "host" },
+    { "id": 13, "type": "host" },
+    { "id": 14, "type": "host" },
+    { "id": 15, "type": "host" },
+
+    // ToR switches T0-T7 (Pod 0-3, each with 2 ToR)
+    { "id": 16, "type": "switch" },
+    { "id": 17, "type": "switch" },
+    { "id": 18, "type": "switch" },
+    { "id": 19, "type": "switch" },
+    { "id": 20, "type": "switch" },
+    { "id": 21, "type": "switch" },
+    { "id": 22, "type": "switch" },
+    { "id": 23, "type": "switch" },
+
+    // Spine switches S0-S3
+    { "id": 24, "type": "switch" },
+    { "id": 25, "type": "switch" },
+    { "id": 26, "type": "switch" },
+    { "id": 27, "type": "switch" }
+  ],
+  "links": [
+    // Host -> ToR (10 Gbps, 2 us)
+    { "id": 0,  "src": 0,  "dst": 16, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 1,  "src": 1,  "dst": 16, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 2,  "src": 2,  "dst": 17, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 3,  "src": 3,  "dst": 17, "bandwidth_gbps": 10, "latency_us": 2 },
+
+    { "id": 4,  "src": 4,  "dst": 18, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 5,  "src": 5,  "dst": 18, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 6,  "src": 6,  "dst": 19, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 7,  "src": 7,  "dst": 19, "bandwidth_gbps": 10, "latency_us": 2 },
+
+    { "id": 8,  "src": 8,  "dst": 20, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 9,  "src": 9,  "dst": 20, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 10, "src": 10, "dst": 21, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 11, "src": 11, "dst": 21, "bandwidth_gbps": 10, "latency_us": 2 },
+
+    { "id": 12, "src": 12, "dst": 22, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 13, "src": 13, "dst": 22, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 14, "src": 14, "dst": 23, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 15, "src": 15, "dst": 23, "bandwidth_gbps": 10, "latency_us": 2 },
+
+    // ToR -> Spine (10 Gbps, 4 us), full bipartite between each ToR and all spines
+    { "id": 20, "src": 16, "dst": 24, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 21, "src": 16, "dst": 25, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 22, "src": 16, "dst": 26, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 23, "src": 16, "dst": 27, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    { "id": 24, "src": 17, "dst": 24, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 25, "src": 17, "dst": 25, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 26, "src": 17, "dst": 26, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 27, "src": 17, "dst": 27, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    { "id": 28, "src": 18, "dst": 24, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 29, "src": 18, "dst": 25, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 30, "src": 18, "dst": 26, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 31, "src": 18, "dst": 27, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    { "id": 32, "src": 19, "dst": 24, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 33, "src": 19, "dst": 25, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 34, "src": 19, "dst": 26, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 35, "src": 19, "dst": 27, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    { "id": 36, "src": 20, "dst": 24, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 37, "src": 20, "dst": 25, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 38, "src": 20, "dst": 26, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 39, "src": 20, "dst": 27, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    { "id": 40, "src": 21, "dst": 24, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 41, "src": 21, "dst": 25, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 42, "src": 21, "dst": 26, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 43, "src": 21, "dst": 27, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    { "id": 44, "src": 22, "dst": 24, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 45, "src": 22, "dst": 25, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 46, "src": 22, "dst": 26, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 47, "src": 22, "dst": 27, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    { "id": 48, "src": 23, "dst": 24, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 49, "src": 23, "dst": 25, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 50, "src": 23, "dst": 26, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 51, "src": 23, "dst": 27, "bandwidth_gbps": 10, "latency_us": 4 }
+  ]
+}
+

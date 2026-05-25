@@ -1,0 +1,125 @@
+{
+  "global_config": {
+    "simulation_time_us": 10000000,
+    "default_link_bandwidth_gbps": 10,
+    "default_link_latency_us": 5,
+    "default_host_buffer_size_bytes": 1048576,
+    "default_switch_buffer_size_bytes": 1048576
+  },
+  "nodes": [
+    { "id": 0,  "type": "host" },
+    { "id": 1,  "type": "host" },
+    { "id": 2,  "type": "host" },
+    { "id": 3,  "type": "host" },
+    { "id": 4,  "type": "host" },
+    { "id": 5,  "type": "host" },
+    { "id": 6,  "type": "host" },
+    { "id": 7,  "type": "host" },
+    { "id": 8,  "type": "host" },
+    { "id": 9,  "type": "host" },
+    { "id": 10, "type": "host" },
+    { "id": 11, "type": "host" },
+    { "id": 12, "type": "host" },
+    { "id": 13, "type": "host" },
+    { "id": 14, "type": "host" },
+    { "id": 15, "type": "host" },
+
+    { "id": 16, "type": "switch" },  // T00 (ToR0-0)
+    { "id": 17, "type": "switch" },  // T01 (ToR0-1)
+    { "id": 18, "type": "switch" },  // T10 (ToR1-0)
+    { "id": 19, "type": "switch" },  // T11 (ToR1-1)
+    { "id": 20, "type": "switch" },  // T20 (ToR2-0)
+    { "id": 21, "type": "switch" },  // T21 (ToR2-1)
+    { "id": 22, "type": "switch" },  // T30 (ToR3-0)
+    { "id": 23, "type": "switch" },  // T31 (ToR3-1)
+
+    { "id": 24, "type": "switch" },  // A00 (Agg0-0)
+    { "id": 25, "type": "switch" },  // A01 (Agg0-1)
+    { "id": 26, "type": "switch" },  // A10 (Agg1-0)
+    { "id": 27, "type": "switch" },  // A11 (Agg1-1)
+    { "id": 28, "type": "switch" },  // A20 (Agg2-0)
+    { "id": 29, "type": "switch" },  // A21 (Agg2-1)
+    { "id": 30, "type": "switch" },  // A30 (Agg3-0)
+    { "id": 31, "type": "switch" },  // A31 (Agg3-1)
+
+    { "id": 32, "type": "switch" },  // C0
+    { "id": 33, "type": "switch" },  // C1
+    { "id": 34, "type": "switch" },  // C2
+    { "id": 35, "type": "switch" }   // C3
+  ],
+  "links": [
+    // Pod 0 hosts -> ToR
+    { "id": 0,  "src": 0,  "dst": 16, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 1,  "src": 1,  "dst": 16, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 2,  "src": 2,  "dst": 17, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 3,  "src": 3,  "dst": 17, "bandwidth_gbps": 10, "latency_us": 2 },
+
+    // Pod 1 hosts -> ToR
+    { "id": 4,  "src": 4,  "dst": 18, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 5,  "src": 5,  "dst": 18, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 6,  "src": 6,  "dst": 19, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 7,  "src": 7,  "dst": 19, "bandwidth_gbps": 10, "latency_us": 2 },
+
+    // Pod 2 hosts -> ToR
+    { "id": 8,  "src": 8,  "dst": 20, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 9,  "src": 9,  "dst": 20, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 10, "src": 10, "dst": 21, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 11, "src": 11, "dst": 21, "bandwidth_gbps": 10, "latency_us": 2 },
+
+    // Pod 3 hosts -> ToR
+    { "id": 12, "src": 12, "dst": 22, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 13, "src": 13, "dst": 22, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 14, "src": 14, "dst": 23, "bandwidth_gbps": 10, "latency_us": 2 },
+    { "id": 15, "src": 15, "dst": 23, "bandwidth_gbps": 10, "latency_us": 2 },
+
+    // Pod 0 ToR -> Agg
+    { "id": 20, "src": 16, "dst": 24, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 21, "src": 16, "dst": 25, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 22, "src": 17, "dst": 24, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 23, "src": 17, "dst": 25, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    // Pod 1 ToR -> Agg
+    { "id": 24, "src": 18, "dst": 26, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 25, "src": 18, "dst": 27, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 26, "src": 19, "dst": 26, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 27, "src": 19, "dst": 27, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    // Pod 2 ToR -> Agg
+    { "id": 28, "src": 20, "dst": 28, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 29, "src": 20, "dst": 29, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 30, "src": 21, "dst": 28, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 31, "src": 21, "dst": 29, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    // Pod 3 ToR -> Agg
+    { "id": 32, "src": 22, "dst": 30, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 33, "src": 22, "dst": 31, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 34, "src": 23, "dst": 30, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 35, "src": 23, "dst": 31, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    // Agg -> Core (大多数 10 Gbps / 4 us，少数劣化 8 Gbps / 6 us)
+    // Pod 0
+    { "id": 40, "src": 24, "dst": 32, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 41, "src": 24, "dst": 33, "bandwidth_gbps": 8,  "latency_us": 6 },  // 劣化
+    { "id": 42, "src": 25, "dst": 34, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 43, "src": 25, "dst": 35, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    // Pod 1
+    { "id": 44, "src": 26, "dst": 32, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 45, "src": 26, "dst": 33, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 46, "src": 27, "dst": 34, "bandwidth_gbps": 8,  "latency_us": 6 },  // 劣化
+    { "id": 47, "src": 27, "dst": 35, "bandwidth_gbps": 10, "latency_us": 4 },
+
+    // Pod 2
+    { "id": 48, "src": 28, "dst": 32, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 49, "src": 28, "dst": 33, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 50, "src": 29, "dst": 34, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 51, "src": 29, "dst": 35, "bandwidth_gbps": 8,  "latency_us": 6 },  // 劣化
+
+    // Pod 3
+    { "id": 52, "src": 30, "dst": 32, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 53, "src": 30, "dst": 33, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 54, "src": 31, "dst": 34, "bandwidth_gbps": 10, "latency_us": 4 },
+    { "id": 55, "src": 31, "dst": 35, "bandwidth_gbps": 10, "latency_us": 4 }
+  ]
+}
+
